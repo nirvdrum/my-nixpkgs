@@ -16,14 +16,14 @@
 
 let
   pname = "unsloth-desktop";
-  version = "0.1.925-beta";
+  version = "0.1.926-beta";
 in
 
 if stdenvNoCC.hostPlatform.isLinux then
   let
     src = fetchurl {
       url = "https://github.com/unslothai/unsloth/releases/download/v${version}/Unsloth-Desktop-Linux.AppImage";
-      hash = "sha256-lmRlSsIso707Igpgx1yEWZronPg6BAYjHbSXiaUCf8I=";
+      hash = "sha256-VfpxDABgf8DrzPXaiu8NX43+PFuKboR4D2Gf9WzK158=";
     };
 
     appimageContents = appimageTools.extract { inherit pname version src; };
@@ -116,6 +116,15 @@ if stdenvNoCC.hostPlatform.isLinux then
       # not fatal, since it only costs proxy autodetection rather than TLS, but
       # it puts a misleading library error on stderr on every launch.
       pkgs.curl
+
+      # The launcher only switches to the host WebKitGTK above when a probe
+      # finds GStreamer's autoaudiosink element, which lives in the "good"
+      # plugin set rather than the base and ugly sets appimageTools already
+      # provides. Without it the probe fails and the launcher falls back to the
+      # bundled WebKit, which cannot start inside this environment at all
+      # because it finds no libgpg-error. See GST_PLUGIN_SYSTEM_PATH in the
+      # profile below for how GStreamer is pointed at these plugins.
+      pkgs.gst_all_1.gst-plugins-good
 
       # The planner that builds each llama-server command line probes free VRAM
       # through nvidia-smi, then amd-smi, then torch. With amd-smi missing it
@@ -218,9 +227,18 @@ if stdenvNoCC.hostPlatform.isLinux then
     # weaker software safeguards. Upstream accepts an explicitly pinned bwrap in
     # that case, and nesting one inside the FHS environment works without any
     # extra privileges.
+    #
+    # GStreamer, like GIO, only searches the plugin directory compiled into its
+    # own store path, so it never sees the FHS environment's
+    # /usr/lib64/gstreamer-1.0 unless told to. The launcher unsets the
+    # GST_PLUGIN_SYSTEM_PATH_1_0 its bundled-runtime hook exports before running
+    # the host WebKit, but GStreamer falls back to the unsuffixed name when the
+    # suffixed one is absent, and nothing in the launcher touches that one. In
+    # bundled mode the hook's suffixed value still takes precedence.
     profile = ''
       export LD_LIBRARY_PATH="/usr/lib64''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
       export GIO_EXTRA_MODULES="/usr/lib64/gio/modules''${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}"
+      export GST_PLUGIN_SYSTEM_PATH="/usr/lib64/gstreamer-1.0"
       export UNSLOTH_BWRAP_PATH="${bubblewrap}/bin/bwrap"
     '';
 
@@ -254,7 +272,7 @@ else
 
     src = fetchurl {
       url = "https://github.com/unslothai/unsloth/releases/download/v${version}/Unsloth-Desktop-MacOS.dmg";
-      hash = "sha256-tgOG7vS50jDOqGvl88RCgRG53m9qcdomzQ2BFK7a1pI=";
+      hash = "sha256-K9dEafyQMPY/jsb/r5RGUFbaZmDRKBNk2W2bnmuPaX8=";
     };
 
     nativeBuildInputs = [ undmg ];
