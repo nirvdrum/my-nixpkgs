@@ -2,7 +2,7 @@
 
 buildNpmPackage rec {
   pname = "actual-cli";
-  version = "26.11.0";
+  version = "26.12.0";
 
   # The package is only published to the npm registry (no GitHub release
   # tarball), so we fetch the npm tarball directly. It extracts to a top-level
@@ -10,7 +10,7 @@ buildNpmPackage rec {
   # build and fetchNpmDeps.
   src = fetchurl {
     url = "https://registry.npmjs.org/@actual-app/cli/-/cli-${version}.tgz";
-    hash = "sha256-e1Nv3xcI6zxNyVyk5tSNhNo4Kw1nDoxRFAm2NCsgD4o=";
+    hash = "sha256-s0Tmgs2VZfGjtL38QVHpOaAqVUOcvQ04D7AIzr8+n0E=";
   };
 
   sourceRoot = "package";
@@ -26,7 +26,7 @@ buildNpmPackage rec {
     cp ${./package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-HaBkoeMdF/mxhfLHW0m0bnxY6F0dW+fz3nNl/sMZOyk=";
+  npmDepsHash = "sha256-kzclLCY/K5+4DQ/xH/QEaHI+0RWTVBkWb2nrR+FVSAI=";
 
   # The published tarball already contains the bundled build output; there is
   # nothing for the npm build script (vite) to do, and the source it would need
