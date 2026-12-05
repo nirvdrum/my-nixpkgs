@@ -7,7 +7,7 @@
 
 let
   pname = "vibe";
-  version = "2026-11-22-f5511df";
+  version = "2026-12-04-6b26ac2";
 in
 
 if stdenvNoCC.hostPlatform.system != "aarch64-darwin" then
@@ -20,7 +20,7 @@ else
 
     src = fetchurl {
       url = "https://github.com/lynaghk/vibe/releases/download/${version}/vibe-macos-arm64.zip";
-      hash = "sha256-l0lT9hm6jsYAp9GBEMwXT9XKezH9t6nMJEXVhEW1MtQ=";
+      hash = "sha256-bGFRzqige7bDCqUn5qIyNN5ZwyNoOt26DnGDRUri3WQ=";
     };
 
     nativeBuildInputs = [ unzip ];
