@@ -37,7 +37,7 @@ let
   # (e.g., "dev3", "beta1", "rc1").  Together they form the tag used by the
   # godot-builds repository on GitHub.
   baseVersion = "4.8";
-  preLabel = "rc1";
+  preLabel = "rc2";
   version = "${baseVersion}-${preLabel}";
 
   # Starting with 4.8-beta1, upstream distributes macOS builds as separate
@@ -48,27 +48,27 @@ let
   srcs = {
     linuxStandard = fetchurl {
       url = "https://github.com/godotengine/godot-builds/releases/download/${version}/Godot_v${version}_linux.x86_64.zip";
-      hash = "sha256-bDiKYtyJnRzzczT9KHM9Qneu6pnXGRi5pYEK9QzTjro=";
+      hash = "sha256-V4nrKJnms6LhKoTOTHt9F25b3/B5wvIN8CjLMsbtTL0=";
     };
 
     linuxMono = fetchurl {
       url = "https://github.com/godotengine/godot-builds/releases/download/${version}/Godot_v${version}_mono_linux_x86_64.zip";
-      hash = "sha256-+ms+Vswl45hwvdY6SXZ9jI3Qwb4JzLetMhisjCJ5wTw=";
+      hash = "sha256-828APxdUpKUBCE1kf4G2qKkphhD1yt2tgOwLCD5rOmw=";
     };
 
     macosStandard = fetchurl {
       url = "https://github.com/godotengine/godot-builds/releases/download/${version}/Godot_v${version}_macos.${macosArch}.zip";
       hash = {
-        arm64 = "sha256-V5DYBa25+IhISg9ZikTGFcN2wixDyGVVCnf4iMHor3Q=";
-        x86_64 = "sha256-KZzuFMJlvF5n5IoW/CldMir4SXSeT/YiA3CQafiMRfw=";
+        arm64 = "sha256-kMlNbdDgHA9vOJvqG4vS7mnYav5CpOIqTk83JiI94GY=";
+        x86_64 = "sha256-A7N0dmZQv8JWEWCovdlJjzw9zlVFcTT3zaojhkvDaQA=";
       }.${macosArch};
     };
 
     macosMono = fetchurl {
       url = "https://github.com/godotengine/godot-builds/releases/download/${version}/Godot_v${version}_mono_macos.${macosArch}.zip";
       hash = {
-        arm64 = "sha256-kwszIC9r83ckSwEfPrsBN8mmuMFe0cQBrRqFjMyzNRg=";
-        x86_64 = "sha256-fZAkSFm0b7+1uWpF0hs5boZXmS84hfQ//Vy6vphukho=";
+        arm64 = "sha256-rousARCI2eTa3NzOHfrAJQRro7sg/cEe5ES6FABznkU=";
+        x86_64 = "sha256-ZgxDjpGfyJLnAH4ovs2R4BvcU5FrzRMV1+MGfiP+k9M=";
       }.${macosArch};
     };
   };
