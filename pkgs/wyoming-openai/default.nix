@@ -99,11 +99,11 @@ let
 
   wyoming = py.buildPythonPackage rec {
     pname = "wyoming";
-    version = "1.11.0";
+    version = "1.12.0";
     format = "wheel";
     src = fetchWheel {
       inherit pname version;
-      hash = "sha256-7OXvhWA9gRGLwtUGea0a7eh78k9qxepxCtlFd9IBaN0=";
+      hash = "sha256-kQCBnXkU9vB3ZQi3AfN4Yi/TIdsSicvH4Ex1cAAOjwQ=";
     };
     pythonImportsCheck = [ "wyoming" ];
     meta.license = lib.licenses.mit;
@@ -155,11 +155,11 @@ let
 
   wyoming-openai = py.buildPythonPackage rec {
     pname = "wyoming_openai";
-    version = "0.9.1";
+    version = "0.10.0";
     format = "wheel";
     src = fetchWheel {
       inherit pname version;
-      hash = "sha256-oBoSgTmVof8Tv2FKoLr5YtWSP7ssK3hN9jyx7dJybJI=";
+      hash = "sha256-p7PaGr7jz+UkoCLldh+MiToVZf25LYoFmVQcbCoKlMk=";
     };
 
     dependencies = [
