@@ -57,11 +57,11 @@ let
   # web UI. Upstream derives them from git history, which a GitHub archive
   # does not carry, so the update script records the commit count here. They
   # are informational only; nothing gates on them.
-  buildNumber = "13651";
+  buildNumber = "13675";
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "strix-llama-cpp-${variant}";
-  version = "unstable-2026-12-02";
+  version = "unstable-2026-12-04";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -74,8 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "halo-box";
     repo = "strix-llama.cpp";
-    rev = "8707b3a915b51f614de48061622f3da118d43d4f";
-    hash = "sha256-dd/fj+0QwbEJxR6+NnS0w89B2MnMJyHjXX+DEcuRudo=";
+    rev = "4b4ec2dbd7a61e011f94e05d3813232d17bfa043";
+    hash = "sha256-XRbxo54ATTrU+NvQDM6dl+mB8qdGBTH99EUHlVZsLj4=";
   };
 
   # The web UI served by llama-server is a Svelte app that is compiled during
