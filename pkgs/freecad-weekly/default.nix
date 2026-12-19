@@ -8,7 +8,7 @@
 
 let
   pname = "freecad-weekly";
-  version = "2026.12.02";
+  version = "2026.12.16";
   tag = "weekly-${version}";
 in
 
@@ -16,7 +16,7 @@ if stdenvNoCC.hostPlatform.isLinux then
   let
     src = fetchurl {
       url = "https://github.com/FreeCAD/FreeCAD/releases/download/${tag}/FreeCAD_${tag}-Linux-x86_64.AppImage";
-      hash = "sha256-SyxeUOeSGqBeXAIwMcBTpc8MvDVmtpCJEX3Ofu4XXs4=";
+      hash = "sha256-VhAhblCwncXG6jayiaJsH+ePdxLPUIPDzk8lTNBefaE=";
     };
 
     appimageContents = appimageTools.extract { inherit pname version src; };
@@ -46,7 +46,7 @@ else
 
     src = fetchurl {
       url = "https://github.com/FreeCAD/FreeCAD/releases/download/${tag}/FreeCAD_${tag}-macOS15-arm64.dmg";
-      hash = "sha256-4I4llXsTe8OOD82izX1pcajPQ0o52BILY32h8biZEIU=";
+      hash = "sha256-S6xHyhFZQrXiD4gfEPrHtIC63FCIw/NIVJbr6tijHDw=";
     };
 
     nativeBuildInputs = [ undmg ];
