@@ -16,13 +16,13 @@
 # The CPU-only path is provided for diagnostics only and is known to crash macOS kernels.
 let
   pname = "ds4";
-  version = "unstable-2026-11-03";
+  version = "unstable-2026-12-18";
 
   src = fetchFromGitHub {
     owner = "antirez";
     repo = "ds4";
-    rev = "b3f50180ec2c7324892be1f50bc83555ccb8d5e7";
-    hash = "sha256-XccxnYqo33w1mNZNAMFx/rdPhO57lxQ/oKPGSyxzh0E=";
+    rev = "3ac9b79bea2dbd8375c47ddf347fe35535197038";
+    hash = "sha256-Qh2iaU0YHUozQrXjF1f/gIShA38wcMqAWrTh5OuleKw=";
   };
 
   binaries = [ "ds4" "ds4-server" "ds4-bench" "ds4-eval" "ds4-agent" ];
