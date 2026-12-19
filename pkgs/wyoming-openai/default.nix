@@ -155,11 +155,11 @@ let
 
   wyoming-openai = py.buildPythonPackage rec {
     pname = "wyoming_openai";
-    version = "0.10.0";
+    version = "0.11.0";
     format = "wheel";
     src = fetchWheel {
       inherit pname version;
-      hash = "sha256-p7PaGr7jz+UkoCLldh+MiToVZf25LYoFmVQcbCoKlMk=";
+      hash = "sha256-B06wO+lWhLrxalJhHYGF9cWZhthn/7MgaEAlMk9jC6M=";
     };
 
     dependencies = [
