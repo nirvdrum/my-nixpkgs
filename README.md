@@ -12,6 +12,7 @@ A personal Nix flake containing packages not yet available in nixpkgs. The goal 
 | `fastmail`               | CLI for Fastmail email, calendars, events, and todos via JMAP and CalDAV                   |
 | `fastmail-cli`           | Command-line interface for Fastmail using JMAP (binary: `fm`)                              |
 | `fastmail-rules-cli`     | CLI for managing Fastmail mail rules and Sieve scripts via JMAP (binary: `fastmail-sieve`) |
+| `freecad-mcp`            | MCP server for creating, editing, and inspecting FreeCAD models from an LLM                |
 | `freecad-weekly`         | FreeCAD pre-release builds (RC and weekly), wrapped from the official AppImage             |
 | `godot-dev`              | Godot game engine development/beta/RC builds (pre-built binary)                            |
 | `godot-dev-mono`         | Godot game engine development/beta/RC builds with C#/.NET support (pre-built binary)       |
@@ -89,6 +90,14 @@ nix run .#update-actual-cli
 This installs dependencies into a throwaway directory using the same default `nodejs` npm
 that the build uses, so the regenerated lockfile matches what `fetchNpmDeps` resolves
 at build time and future updates stay minimal diffs.
+
+**freecad-mcp** packages [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp), built from source at its `v*` tags. The project has two halves: the `freecad-mcp` MCP server, which an MCP client launches over standard input/output, and an addon that runs inside FreeCAD and serves the XML-RPC endpoint the server talks to. FreeCAD only loads addons from its user data directory, so the package ships the addon at `share/freecad-mcp/FreeCADMCP` for you to link into FreeCAD's `Mod` directory (for example `~/.local/share/FreeCAD/v1-1/Mod/FreeCADMCP`). Linking it from the same package keeps the addon and server versions in step, which upstream checks on connection. To update to the latest release:
+
+```
+nix run .#update-freecad-mcp
+```
+
+This uses `nix-update` under the hood and rewrites the `version` and `src.hash` fields in `pkgs/freecad-mcp/default.nix`. Upstream sets minimum versions on its dependencies as security floors, and the build fails if the locked nixpkgs does not meet them. When that happens, update the nixpkgs lock rather than relaxing the requirement.
 
 **freecad-weekly** tracks FreeCAD `weekly-YYYY.MM.DD` release tags. To update to the
 latest weekly build, run the following from the repo root:

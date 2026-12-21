@@ -24,6 +24,7 @@
         fastmail = pkgs.callPackage ./pkgs/fastmail { };
         fastmail-cli = pkgs.callPackage ./pkgs/fastmail-cli { };
         fastmail-rules-cli = pkgs.callPackage ./pkgs/fastmail-rules-cli { };
+        freecad-mcp = pkgs.callPackage ./pkgs/freecad-mcp { };
         freecad-weekly = pkgs.callPackage ./pkgs/freecad-weekly { };
         godot-dev = pkgs.callPackage ./pkgs/godot-dev { };
         godot-dev-mono = pkgs.callPackage ./pkgs/godot-dev { withMono = true; };
@@ -1759,6 +1760,13 @@
           '');
         };
 
+        update-freecad-mcp = {
+          type = "app";
+          program = toString (pkgs.writeShellScript "update-freecad-mcp" ''
+            exec ${pkgs.nix-update}/bin/nix-update --flake freecad-mcp --version-regex 'v(.*)'
+          '');
+        };
+
         update-freecad-weekly = {
           type = "app";
           program = toString (pkgs.writeShellScript "update-freecad-weekly" ''
@@ -1844,7 +1852,7 @@
           program = toString (pkgs.writeShellScript "update-all" ''
             failed=""
 
-            for app in update-actual-cli update-deadbranch update-ds4 update-fastmail update-fastmail-cli update-fastmail-rules-cli update-freecad-weekly update-godot-dev update-h3c update-msty-studio update-orion-browser update-strix-llama-cpp update-textgen update-truenas-mcp update-unsloth-desktop update-vibe update-whispering update-wyoming-openai; do
+            for app in update-actual-cli update-deadbranch update-ds4 update-fastmail update-fastmail-cli update-fastmail-rules-cli update-freecad-mcp update-freecad-weekly update-godot-dev update-h3c update-msty-studio update-orion-browser update-strix-llama-cpp update-textgen update-truenas-mcp update-unsloth-desktop update-vibe update-whispering update-wyoming-openai; do
               echo "=== Running $app ==="
               if nix run .#"$app"; then
                 echo "=== $app completed successfully ==="
