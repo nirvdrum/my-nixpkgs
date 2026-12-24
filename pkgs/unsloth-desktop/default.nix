@@ -79,6 +79,20 @@ if stdenvNoCC.hostPlatform.isLinux then
 # WebKitGTK resolves'
     '';
 
+    # The installer and the updater choose which PyTorch wheels to install from
+    # the host's ROCm version, which they read from amd-smi, the version file
+    # under /opt/rocm, hipconfig, dpkg, or rpm. None of those answers here: the
+    # nixpkgs amd-smi reports "ROCm version: N/A" and the rest do not exist in
+    # the FHS environment. With no version to go on, both fall back to CPU-only
+    # PyTorch, and the app reports that its GPUs cannot be used. The ROCm wheels
+    # bundle their own runtime, so the version is only ever used to pick an
+    # index, and upstream caps any newer ROCm to this one anyway. Naming the
+    # index outright is therefore equivalent to detection succeeding.
+    #
+    # This forces ROCm wheels on every Linux host, which is acceptable only
+    # because every Linux machine this package is used on has an AMD GPU.
+    torchIndexFamily = "rocm7.2";
+
     # The AppImage bundles a Tauri binary that dynamically loads its webview and
     # tray-icon stack from the host system rather than shipping it. None of these
     # libraries are in appimageTools' default FHS environment, so without them the
@@ -192,6 +206,7 @@ if stdenvNoCC.hostPlatform.isLinux then
           fi
 
           export LD_LIBRARY_PATH="${pythonWheelLibraries}"
+          export UNSLOTH_TORCH_INDEX_FAMILY="${torchIndexFamily}"
           exec "$cli" "$@"
         '';
       }
@@ -240,6 +255,7 @@ if stdenvNoCC.hostPlatform.isLinux then
       export GIO_EXTRA_MODULES="/usr/lib64/gio/modules''${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}"
       export GST_PLUGIN_SYSTEM_PATH="/usr/lib64/gstreamer-1.0"
       export UNSLOTH_BWRAP_PATH="${bubblewrap}/bin/bwrap"
+      export UNSLOTH_TORCH_INDEX_FAMILY="${torchIndexFamily}"
     '';
 
     extraInstallCommands = ''
