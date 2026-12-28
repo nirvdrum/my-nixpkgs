@@ -36,8 +36,8 @@ let
   # "pre-release label" identifies the specific snapshot within that cycle
   # (e.g., "dev3", "beta1", "rc1").  Together they form the tag used by the
   # godot-builds repository on GitHub.
-  baseVersion = "4.8";
-  preLabel = "rc3";
+  baseVersion = "4.9";
+  preLabel = "dev1";
   version = "${baseVersion}-${preLabel}";
 
   # Starting with 4.8-beta1, upstream distributes macOS builds as separate
@@ -48,27 +48,27 @@ let
   srcs = {
     linuxStandard = fetchurl {
       url = "https://github.com/godotengine/godot-builds/releases/download/${version}/Godot_v${version}_linux.x86_64.zip";
-      hash = "sha256-QoKXKpVObn8zIkdFXZwabhKh8xmtc6TpCJaeUXOHbwo=";
+      hash = "sha256-Ru1h1DKVEccP+2ZQv3a5+IztWRU0ItG153vBUtqlEB0=";
     };
 
     linuxMono = fetchurl {
       url = "https://github.com/godotengine/godot-builds/releases/download/${version}/Godot_v${version}_mono_linux_x86_64.zip";
-      hash = "sha256-Hhk+n4f58hqIndxS5XlX9IUpf2pfEMfXL8hOmZgdvNk=";
+      hash = "sha256-7gEClfAzQZS6jyyedRZ5lsowTDRwutXlHvqz6P6ukPo=";
     };
 
     macosStandard = fetchurl {
       url = "https://github.com/godotengine/godot-builds/releases/download/${version}/Godot_v${version}_macos.${macosArch}.zip";
       hash = {
-        arm64 = "sha256-BWtPlCYz/TuwrX/WPHEv3d3EP/i1NJFIYRGe/RASX0s=";
-        x86_64 = "sha256-bnctVInraOmI4lgJes00Ba6EqSM1DB/5j763CnY6mi4=";
+        arm64 = "sha256-rotEpPuV3yAFdoP7Y98SgpLJzEaTUtJ4Th4aFlomVHk=";
+        x86_64 = "sha256-WkbgiCNMPgR7QOF31JVGMzWCKCsMluzVTuuOD9hW4Yk=";
       }.${macosArch};
     };
 
     macosMono = fetchurl {
       url = "https://github.com/godotengine/godot-builds/releases/download/${version}/Godot_v${version}_mono_macos.${macosArch}.zip";
       hash = {
-        arm64 = "sha256-823H9n9sS9GmLTkGnWfLDpOmklio1pYBV5uiIaXAVyU=";
-        x86_64 = "sha256-4zPM3YEXfhZLZR8b6XLOP0Jw41rj/MZJ5hQaOilXFVo=";
+        arm64 = "sha256-nh7JrDXqOloH5x+OFNG5B4peHiR/VB3HhrwaIqM3f1Q=";
+        x86_64 = "sha256-rYqpHFbOemWMeAe5LyiwLOuPDgbzeAfMEqFtlp+tKFo=";
       }.${macosArch};
     };
   };
