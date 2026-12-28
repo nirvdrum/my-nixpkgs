@@ -16,14 +16,14 @@
 
 let
   pname = "unsloth-desktop";
-  version = "0.1.942-beta";
+  version = "0.1.943-beta";
 in
 
 if stdenvNoCC.hostPlatform.isLinux then
   let
     src = fetchurl {
       url = "https://github.com/unslothai/unsloth/releases/download/v${version}/Unsloth-Desktop-Linux.AppImage";
-      hash = "sha256-NnBkUEUdeEboxD7rway2rYC17gZ4LckuPG1Naa4bTWA=";
+      hash = "sha256-imNy3LwL07J80eELf+2IoMQsZTBHNRz/GqQin3klYrA=";
     };
 
     appimageContents = appimageTools.extract { inherit pname version src; };
@@ -288,7 +288,7 @@ else
 
     src = fetchurl {
       url = "https://github.com/unslothai/unsloth/releases/download/v${version}/Unsloth-Desktop-MacOS.dmg";
-      hash = "sha256-NOUhAY6euZHTBCGDCxWgVm0Lx6UzJIxU/g5xXmVw1Hg=";
+      hash = "sha256-huxUMCQBWUveHoVqpbl7gCqnJmUQrxDRiNTBgiMiGGE=";
     };
 
     nativeBuildInputs = [ undmg ];
