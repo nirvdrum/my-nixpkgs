@@ -16,14 +16,14 @@ let
 in
 py.buildPythonApplication (finalAttrs: {
   pname = "freecad-mcp";
-  version = "0.1.34";
+  version = "0.1.35";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "neka-nat";
     repo = "freecad-mcp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RJJInHKSI51FNOGs2eSieiq6eg8vPu4plpSm+ARFcl4=";
+    hash = "sha256-A2iSA6ZX8TKNAX3M+8l+W3u3FtZxNnJGlhY5AxRx9us=";
   };
 
   build-system = [ py.hatchling ];
@@ -49,6 +49,11 @@ py.buildPythonApplication (finalAttrs: {
     # the child with a filtered environment. That drops the PYTHONPATH the
     # build sandbox relies on, so the child cannot import its dependencies.
     "test_stdio_client_receives_error_flags_and_original_content"
+
+    # This test looks for the console script in the Python interpreter's own
+    # scripts directory. Nix installs it into this package's output instead,
+    # so the lookup can never succeed here.
+    "test_cli_discovers_document_tools_without_freecad"
   ];
 
   pythonImportsCheck = [ "freecad_mcp" ];
