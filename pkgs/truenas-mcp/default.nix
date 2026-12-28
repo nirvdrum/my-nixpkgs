@@ -1,24 +1,10 @@
 {
   lib,
   buildGo127Module,
-  go_1_27,
   fetchFromGitHub,
-  fetchurl,
 }:
 
-let
-  # Upstream's go.mod requires Go 1.27.4, but nixpkgs still ships 1.27.3 for
-  # the 1.27 series. Building the newer point release from source avoids
-  # weakening the go.mod requirement. Drop this once nixpkgs catches up.
-  go = go_1_27.overrideAttrs (_: rec {
-    version = "1.27.4";
-    src = fetchurl {
-      url = "https://go.dev/dl/go${version}.src.tar.gz";
-      hash = "sha256-c8+4VxrsDAEXdofbhxY9Rqog6XeWcncokaoXZU2aYJk=";
-    };
-  });
-in
-(buildGo127Module.override { inherit go; }) (finalAttrs: {
+buildGo127Module (finalAttrs: {
   pname = "truenas-mcp";
   version = "1.0.2";
 
