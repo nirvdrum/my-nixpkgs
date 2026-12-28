@@ -7,6 +7,7 @@
   buildFHSEnv,
   fetchurl,
   runCommand,
+  makeWrapper,
   undmg,
   vulkan-loader,
   writeShellScript,
@@ -291,7 +292,7 @@ else
       hash = "sha256-huxUMCQBWUveHoVqpbl7gCqnJmUQrxDRiNTBgiMiGGE=";
     };
 
-    nativeBuildInputs = [ undmg ];
+    nativeBuildInputs = [ makeWrapper undmg ];
 
     sourceRoot = ".";
 
@@ -300,7 +301,12 @@ else
       mkdir -p "$out/Applications"
       cp -r *.app "$out/Applications/"
       mkdir -p "$out/bin"
-      ln -s "$out/Applications/Unsloth.app/Contents/MacOS/unsloth-studio" "$out/bin/${pname}"
+
+      # The app finds its bundled resources, including the install.sh that its
+      # repair feature runs, relative to the path it was executed from. macOS
+      # reports a symlink's own path there, so linking to the executable makes
+      # that lookup fail. The wrapper executes the path inside the bundle.
+      makeWrapper "$out/Applications/Unsloth.app/Contents/MacOS/unsloth-studio" "$out/bin/${pname}"
       runHook postInstall
     '';
 
