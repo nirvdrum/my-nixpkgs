@@ -8,14 +8,14 @@
 
 let
   pname = "msty-studio";
-  version = "3.0.2";
+  version = "3.0.3";
 in
 
 if stdenvNoCC.hostPlatform.isLinux then
   let
     src = fetchurl {
       url = "https://next-assets.msty.studio/app/releases/v${lib.versions.major version}/${version}/linux/MstyStudio_x86_64.AppImage";
-      hash = "sha256-sLf0hkMsm2NaN6ux0VQxrT35slSrU5e0jJ35njNqTh8=";
+      hash = "sha256-ioDQvUHTOi3kGZMeD6xDp+InMglMU5vI/j1Y2yenxWo=";
     };
 
     appimageContents = appimageTools.extract { inherit pname version src; };
@@ -46,7 +46,7 @@ else
 
     src = fetchurl {
       url = "https://next-assets.msty.studio/app/releases/v${lib.versions.major version}/${version}/mac/MstyStudio_arm64.dmg";
-      hash = "sha256-+wL6SLbReuBrjW+tA53R722cRxQePpX2eqOJ6jfMp4Q=";
+      hash = "sha256-7OOIlLaHxozb7bfPKiTySCwW/ZjZRYv82tAu/93U3sc=";
     };
 
     nativeBuildInputs = [ _7zz ];
