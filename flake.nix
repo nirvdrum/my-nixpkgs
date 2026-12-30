@@ -36,6 +36,7 @@
           # cached on Hydra and requires no source build.
           libjxl = nixpkgs-stable.legacyPackages.${system}.libjxl;
         };
+        osxphotos = pkgs.callPackage ./pkgs/osxphotos { };
         textgen = pkgs.callPackage ./pkgs/textgen { };
         truenas-mcp = pkgs.callPackage ./pkgs/truenas-mcp { };
         unsloth-desktop = pkgs.callPackage ./pkgs/unsloth-desktop { };
@@ -1797,6 +1798,13 @@
           '');
         };
 
+        update-osxphotos = {
+          type = "app";
+          program = toString (pkgs.writeShellScript "update-osxphotos" ''
+            exec ${pkgs.nix-update}/bin/nix-update --flake osxphotos
+          '');
+        };
+
         update-strix-llama-cpp = {
           type = "app";
           program = toString (pkgs.writeShellScript "update-strix-llama-cpp" ''
@@ -1852,7 +1860,7 @@
           program = toString (pkgs.writeShellScript "update-all" ''
             failed=""
 
-            for app in update-actual-cli update-deadbranch update-ds4 update-fastmail update-fastmail-cli update-fastmail-rules-cli update-freecad-mcp update-freecad-weekly update-godot-dev update-h3c update-msty-studio update-orion-browser update-strix-llama-cpp update-textgen update-truenas-mcp update-unsloth-desktop update-vibe update-whispering update-wyoming-openai; do
+            for app in update-actual-cli update-deadbranch update-ds4 update-fastmail update-fastmail-cli update-fastmail-rules-cli update-freecad-mcp update-freecad-weekly update-godot-dev update-h3c update-msty-studio update-orion-browser update-osxphotos update-strix-llama-cpp update-textgen update-truenas-mcp update-unsloth-desktop update-vibe update-whispering update-wyoming-openai; do
               echo "=== Running $app ==="
               if nix run .#"$app"; then
                 echo "=== $app completed successfully ==="

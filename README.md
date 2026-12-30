@@ -19,6 +19,7 @@ A personal Nix flake containing packages not yet available in nixpkgs. The goal 
 | `h3c`                    | MiniMax H3 text-to-video/audio inference engine (Metal, aarch64-darwin only, binary: `h3`) |
 | `msty-studio`            | Desktop application for running and managing local AI models                               |
 | `orion-browser`          | Web browser built by Kagi, using WebKitGTK (early beta, x86_64-linux only)                 |
+| `osxphotos`              | Export photos and metadata from Apple Photos libraries, and query them                     |
 | `strix-llama-cpp-rocm`   | llama.cpp fork optimized for AMD Strix Halo — ROCm variant (Linux x86_64 only)             |
 | `strix-llama-cpp-vulkan` | llama.cpp fork optimized for AMD Strix Halo — Vulkan variant (Linux x86_64 only)           |
 | `textgen`                | Local LLM inference UI — CPU default (Linux x86_64) or ARM64 (macOS)                       |
@@ -209,6 +210,18 @@ all development cycles, so it follows the dev -> beta -> rc progression within a
 and the jump to the next cycle (e.g., `4.8-rc3` -> `4.9-dev1`) without manual edits. It
 prefetches fresh hashes for the standard and mono variants on Linux x86_64 and on macOS
 arm64 and x86_64, and rewrites `pkgs/godot-dev/default.nix`.
+
+**osxphotos** packages [RhetTbull/osxphotos](https://github.com/RhetTbull/osxphotos), built from the source distribution on PyPI because the GitHub repository carries gigabytes of test photo libraries. nixpkgs has osxphotos as a Python module, but marks it broken on macOS because it lacks the macOS-only libraries needed there. This derivation supplies them: the author's companion libraries and the missing PyObjC framework bindings. On Linux it can query and export from a copied Photos library, while features that drive the Photos app are macOS only. ExifTool is included for options such as `--exiftool`, but one already on `PATH` takes precedence.
+
+The `osxphotos install` and `osxphotos uninstall` commands do not work, because they use pip to modify the installation, which Nix does not allow.
+
+To update to the latest release:
+
+```
+nix run .#update-osxphotos
+```
+
+This uses `nix-update` under the hood and rewrites the `version` and `src.hash` fields in `pkgs/osxphotos/default.nix`. The companion libraries are pinned in the same file and are not updated, so the build fails if a new release needs newer ones. The derivation also applies the upstream fix for CVE-2026-151931, which was merged after 0.78.3. When a release includes it, the patch no longer applies and should be removed.
 
 **strix-llama-cpp-vulkan** and **strix-llama-cpp-rocm** build [halo-box/strix-llama.cpp](https://github.com/halo-box/strix-llama.cpp), a llama.cpp fork tuned for AMD Strix Halo (gfx1151), from source. The fork recommends the Vulkan (RADV) backend as the default on this hardware. The ROCm variant compiles its HIP kernels for gfx1151 only (override with the `rocmGpuTargets` argument), and its executables default `HIP_LAUNCH_BLOCKING=1` because the fork's HIP path needs serialized kernel launches for correct output on gfx1151. The fork's tags lag its optimization work by weeks, so both variants track the head of `master`.
 
