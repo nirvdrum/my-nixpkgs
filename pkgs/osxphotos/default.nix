@@ -138,6 +138,14 @@ let
       hash = "sha256-9oBdyxB77Rxzaz8IacBDY3/9j4lWubx7Teaqbih29c8=";
     };
 
+    # nixpkgs has a newer major version of flit than upstream allows. Flit's
+    # release notes say that raising the limit is enough for projects that, like
+    # this one, declare their metadata in the standard [project] table.
+    postPatch = ''
+      substituteInPlace pyproject.toml \
+        --replace-fail 'flit_core >=3.2,<4' 'flit_core >=3.2,<5'
+    '';
+
     build-system = [ py.flit-core ];
 
     # Upstream lists this build tool as a runtime dependency but never uses it.
@@ -172,6 +180,14 @@ let
       inherit pname version;
       hash = "sha256-0fRHTE1/S8b77S/LwmcrtJMh/wMaw4Z7f+sr/P5qD5M=";
     };
+
+    # nixpkgs has a newer major version of flit than upstream allows. Flit's
+    # release notes say that raising the limit is enough for projects that, like
+    # this one, declare their metadata in the standard [project] table.
+    postPatch = ''
+      substituteInPlace pyproject.toml \
+        --replace-fail 'flit_core >=3.2,<4' 'flit_core >=3.2,<5'
+    '';
 
     build-system = [ py.flit-core ];
 
