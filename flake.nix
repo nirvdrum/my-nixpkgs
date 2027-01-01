@@ -4,9 +4,12 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-26.11";
+
+    # The last 26.05 revision used here, kept only for orion-browser's libjxl.
+    nixpkgs-libjxl-0_11.url = "github:nixos/nixpkgs?rev=b3fe9581c9061c749abef42b6d4ee7b7c05c33fa";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-stable }:
+  outputs = { self, nixpkgs, nixpkgs-stable, nixpkgs-libjxl-0_11 }:
   let
     supportedSystems = [ "x86_64-linux" "aarch64-darwin" ];
     forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
@@ -31,10 +34,11 @@
         msty-studio = pkgs.callPackage ./pkgs/msty-studio { };
         orion-browser = pkgs.callPackage ./pkgs/orion-browser {
           # The bundled WebKitGTK was compiled against libjxl 0.11
-          # (SONAME libjxl.so.0.11), but nixpkgs unstable ships 0.12.
-          # Pull the 0.11.x library from the stable branch, which is
-          # cached on Hydra and requires no source build.
-          libjxl = nixpkgs-stable.legacyPackages.${system}.libjxl;
+          # (SONAME libjxl.so.0.11), but nixpkgs unstable and 26.11 ship
+          # newer versions. Pull 0.11.x from a pinned 26.05 revision, which
+          # is cached on Hydra and requires no source build. Drop the pin
+          # once Orion's WebKitGTK is built against a version we have.
+          libjxl = nixpkgs-libjxl-0_11.legacyPackages.${system}.libjxl;
         };
         osxphotos = pkgs.callPackage ./pkgs/osxphotos { };
         textgen = pkgs.callPackage ./pkgs/textgen { };
